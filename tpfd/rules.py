@@ -51,29 +51,7 @@ class RuleMap(defaultdict):
     def query_find(self, string):
 
         #set up an empty key registry
-        key_registry = []
-
-        #run through all keys and try and parse against them
-        for key in self.keys():
-
-            key_registry.append({'key': key, 'find_resp': findall(key, str(string).lower())})
-
-        #get rid of false keys or None responses
-        key_registry = [x for x in key_registry if x['find_resp'] is not None]
-
-        joined = ''
-
-        #get key from registry and unpack it's associated response
-        for i in key_registry:
-
-            for j in i['find_resp']:
-
-                joined += j[0]
-
-            #qury self dictionary for matching key and function
-            for func in self.get(i['key']):
-
-                return func(joined)
+        pass
 
 
 

@@ -28,8 +28,7 @@ class Parser(object):
         """
         def parse_decorator(func):
             """Event decorator closure thing"""
-            self._parse_rule_map.add_rule(eventname, func)
-            return func
+            pass
         return parse_decorator
 
 
@@ -40,16 +39,13 @@ class Parser(object):
         """
         def find_decorator(func):
             """Event decorator closure thing"""
-            self._find_rule_map.add_rule(eventname, func)
-            return func
+            pass
         return find_decorator
 
 
     def parse_file(self, file):
         """Parses through a file"""
-        with open(file, 'r') as f:
-            for line in f:
-                self._parse_rule_map.query_parse(line)
+        pass
 
 
     def iter_parse(self, iterable):
@@ -73,25 +69,19 @@ class Parser(object):
 
     def find_string(self, string):
         """finds an int or string based on input pattern"""
-        return self._find_rule_map.query_find(string)
+        pass
 
 
     def iter_find(self, iterable):
         """Finds an string based on an input pattern and interable/generator"""
-        for item in iterable:
-            self._find_rule_map.query_find(item)
+        pass
 
 
     def find_file(self, file):
         """find a string based on an input pattern from a file"""
-        with open(file, 'r') as f:
-            for line in f:
-                self._parse_rule_map.query_parse(line)
+        pass
 
 
     def find(self, item):
         """Magical method that chooses between iter_find and find_string"""
-        if isinstance(item,  basestring):
-            return self.find_string(item)
-        else:
-            self.iter_find(item)
+        pass
